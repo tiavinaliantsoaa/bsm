@@ -29,7 +29,9 @@ return [
         'name' => env('MAIL_FROM_NAME', 'BSM-Services'),
     ],
 
-    'to' => [
+    // Inbox that receives contact-form submissions. Do not use the key "to":
+    // Laravel treats mail.to as alwaysTo() and rewrites every recipient.
+    'contact' => [
         'address' => env('CONTACT_TO_ADDRESS', 'contact@bsm-services.com'),
     ],
 ];

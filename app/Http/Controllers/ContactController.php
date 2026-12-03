@@ -39,7 +39,7 @@ class ContactController extends Controller
         }
 
         try {
-            Mail::to(config('mail.to.address'))->send(new ContactMessage($data, $cv));
+            Mail::to(config('mail.contact.address'))->send(new ContactMessage($data, $cv));
             Mail::to($data['email'])->send(new ContactAcknowledgement($data));
         } catch (\Throwable $e) {
             if (is_array($cv) && isset($cv['path'])) {
