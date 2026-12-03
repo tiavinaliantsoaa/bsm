@@ -5,19 +5,19 @@ return [
 
     'mailers' => [
         'smtp' => [
-            'transport'  => 'smtp',
-            'url'        => env('MAIL_URL'),
-            'host'       => env('MAIL_HOST', '127.0.0.1'),
-            'port'       => env('MAIL_PORT', 2525),
-            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username'   => env('MAIL_USERNAME'),
-            'password'   => env('MAIL_PASSWORD'),
-            'timeout'    => null,
-            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            'transport' => 'smtp',
+            'scheme' => env('MAIL_SCHEME', 'smtps'),
+            'url' => env('MAIL_URL'),
+            'host' => env('MAIL_HOST', 'ssl0.ovh.net'),
+            'port' => (int) env('MAIL_PORT', 465),
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
+            'timeout' => null,
+            'local_domain' => env('MAIL_EHLO_DOMAIN', 'bsm-services.com'),
         ],
         'log' => [
             'transport' => 'log',
-            'channel'   => env('MAIL_LOG_CHANNEL'),
+            'channel' => env('MAIL_LOG_CHANNEL'),
         ],
         'array' => [
             'transport' => 'array',
@@ -25,8 +25,8 @@ return [
     ],
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name'    => env('MAIL_FROM_NAME', 'BSM-Services'),
+        'address' => env('MAIL_FROM_ADDRESS', 'website@bsm-services.com'),
+        'name' => env('MAIL_FROM_NAME', 'BSM-Services'),
     ],
 
     'to' => [

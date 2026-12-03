@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\ContactAcknowledgement;
 use App\Mail\ContactMessage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -18,8 +19,16 @@ class ContactFormTest extends TestCase
 
         $response->assertRedirect(route('contact.show'));
         Mail::assertSent(ContactMessage::class, function (ContactMessage $mail) {
-            return $mail->cv === null
+            return $mail->hasFrom('website@bsm-services.com')
+                && $mail->hasTo('contact@bsm-services.com')
+                && $mail->cv === null
                 && $mail->envelope()->subject === 'Nouveau message – BSM-Services';
+        });
+        Mail::assertSent(ContactAcknowledgement::class, function (ContactAcknowledgement $mail) {
+            return $mail->hasFrom('website@bsm-services.com')
+                && $mail->hasTo('hery.rabe@example.com')
+                && $mail->hasReplyTo('contact@bsm-services.com')
+                && $mail->envelope()->subject === 'Nous avons bien reçu votre demande – BSM-Services';
         });
     }
 
@@ -81,7 +90,15 @@ class ContactFormTest extends TestCase
             $attachments = $mail->attachments();
             $this->assertCount(1, $attachments);
 
-            return $mail->data['motif'] === 'candidature';
+            return $mail->hasFrom('website@bsm-services.com')
+                && $mail->hasTo('contact@bsm-services.com')
+                && $mail->data['motif'] === 'candidature';
+        });
+        Mail::assertSent(ContactAcknowledgement::class, function (ContactAcknowledgement $mail) {
+            return $mail->hasFrom('website@bsm-services.com')
+                && $mail->hasTo('hery.rabe@example.com')
+                && $mail->hasReplyTo('contact@bsm-services.com')
+                && $mail->envelope()->subject === 'Nous avons bien reçu votre candidature – BSM-Services';
         });
     }
 

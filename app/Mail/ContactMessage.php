@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -27,6 +28,10 @@ class ContactMessage extends Mailable
         $isCandidature = ($this->data['motif'] ?? '') === 'candidature';
 
         return new Envelope(
+            from: new Address(
+                (string) config('mail.from.address'),
+                (string) config('mail.from.name'),
+            ),
             subject: $isCandidature
                 ? 'Nouvelle candidature – BSM-Services'
                 : 'Nouveau message – BSM-Services',

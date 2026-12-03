@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Data\SiteData;
 use App\Http\Requests\ContactRequest;
+use App\Mail\ContactAcknowledgement;
 use App\Mail\ContactMessage;
 use App\Support\SafeUploadedFilename;
 use Illuminate\Http\RedirectResponse;
@@ -39,6 +40,7 @@ class ContactController extends Controller
 
         try {
             Mail::to(config('mail.to.address'))->send(new ContactMessage($data, $cv));
+            Mail::to($data['email'])->send(new ContactAcknowledgement($data));
         } catch (\Throwable $e) {
             if (is_array($cv) && isset($cv['path'])) {
                 Storage::disk('local')->delete($cv['path']);
