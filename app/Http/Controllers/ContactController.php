@@ -2,21 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Data\SiteData;
 use App\Http\Requests\ContactRequest;
 use App\Mail\ContactAcknowledgement;
 use App\Mail\ContactMessage;
+use App\Repositories\JobOfferRepository;
 use App\Support\SafeUploadedFilename;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ContactController extends Controller
 {
-    public function show(): View
+    public function __construct(private readonly JobOfferRepository $jobs) {}
+
+    public function show(Request $request): View
     {
-        return view('pages.contact');
+        $isCandidature = $request->query('motif') === 'candidature';
+        $posteSlug = $isCandidature ? (string) $request->query('poste', '') : '';
+        $poste = $posteSlug !== '' ? $this->jobs->findOpenBySlug($posteSlug) : null;
+
+        return view('pages.contact', [
+            'isCandidature' => $isCandidature,
+            'posteSlug' => $poste ? $poste['slug'] : '',
+            'posteTitle' => $poste['title'] ?? null,
+        ]);
     }
 
     public function store(ContactRequest $request): RedirectResponse
@@ -38,8 +49,12 @@ class ContactController extends Controller
             ];
         }
 
+        $inbox = $request->isCandidature()
+            ? config('mail.recruitment.address')
+            : config('mail.contact.address');
+
         try {
-            Mail::to(config('mail.contact.address'))->send(new ContactMessage($data, $cv));
+            Mail::to($inbox)->send(new ContactMessage($data, $cv));
             Mail::to($data['email'])->send(new ContactAcknowledgement($data));
         } catch (\Throwable $e) {
             if (is_array($cv) && isset($cv['path'])) {
@@ -74,12 +89,6 @@ class ContactController extends Controller
             return null;
         }
 
-        foreach (SiteData::recruitment()['jobs'] as $job) {
-            if (($job['slug'] ?? '') === $slug) {
-                return $job['title'];
-            }
-        }
-
-        return $slug;
+        return $this->jobs->findOpenBySlug($slug)['title'] ?? $slug;
     }
 }

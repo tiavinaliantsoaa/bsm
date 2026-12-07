@@ -29,11 +29,10 @@ class ContactAcknowledgement extends Mailable
                 (string) config('mail.from.address'),
                 (string) config('mail.from.name'),
             ),
-            to: [(string) $this->data['email']],
             subject: $isCandidature
                 ? 'Nous avons bien reçu votre candidature – BSM-Services'
                 : 'Nous avons bien reçu votre demande – BSM-Services',
-            replyTo: [(string) config('mail.contact.address')],
+            replyTo: [(string) config($isCandidature ? 'mail.recruitment.address' : 'mail.contact.address')],
         );
     }
 

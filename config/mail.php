@@ -34,4 +34,9 @@ return [
     'contact' => [
         'address' => env('CONTACT_TO_ADDRESS', 'contact@bsm-services.com'),
     ],
+
+    // Inbox that receives job applications (CV attached).
+    'recruitment' => [
+        'address' => env('RECRUITMENT_TO_ADDRESS', 'recrutement@bsm-services.com'),
+    ],
 ];

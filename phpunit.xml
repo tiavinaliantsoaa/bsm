@@ -31,6 +31,9 @@
         <env name="SESSION_DRIVER" value="array"/>
         <env name="SESSION_ENCRYPT" value="true"/>
         <env name="TRUSTED_PROXIES" value=""/>
+        <env name="NOSQL_PATH" value="storage/framework/testing/nosql"/>
+        <env name="ADMIN_BOOTSTRAP_EMAIL" value=""/>
+        <env name="ADMIN_BOOTSTRAP_PASSWORD" value=""/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>

@@ -20,3 +20,4 @@ Homestead.yaml
 auth.json
 .DS_Store
 Thumbs.db
+/storage/framework/testing

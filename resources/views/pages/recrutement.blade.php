@@ -5,10 +5,6 @@
         ['label' => 'Accueil', 'url' => route('home')],
         ['label' => 'Recrutement'],
     ];
-    $openJobs = array_values(array_filter(
-        $recruitment['jobs'] ?? [],
-        fn (array $job): bool => $job['open'] ?? true
-    ));
     $applySpontaneous = route('contact.show', ['motif' => 'candidature']);
 @endphp
 

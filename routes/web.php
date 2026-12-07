@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\JobOfferController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
@@ -38,3 +41,34 @@ Route::get('/plan-du-site', [LegalController::class, 'sitemap'])->name('legal.si
 
 // XML sitemap for search engines
 Route::get('/sitemap.xml', SitemapController::class);
+
+// Back-office (job offers + admin accounts)
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest:admin')->group(function () {
+        Route::get('/connexion', [AuthController::class, 'show'])->name('login');
+        Route::post('/connexion', [AuthController::class, 'login'])
+            ->middleware('throttle:admin-login')
+            ->name('login.attempt');
+    });
+
+    Route::middleware('auth:admin')->group(function () {
+        Route::redirect('/', '/admin/offres')->name('home');
+        Route::post('/deconnexion', [AuthController::class, 'logout'])->name('logout');
+
+        Route::get('/offres', [JobOfferController::class, 'index'])->name('jobs.index');
+        Route::get('/offres/nouvelle', [JobOfferController::class, 'create'])->name('jobs.create');
+        Route::post('/offres', [JobOfferController::class, 'store'])->name('jobs.store');
+        Route::get('/offres/{id}/modifier', [JobOfferController::class, 'edit'])->whereNumber('id')->name('jobs.edit');
+        Route::put('/offres/{id}', [JobOfferController::class, 'update'])->whereNumber('id')->name('jobs.update');
+        Route::patch('/offres/{id}/publication', [JobOfferController::class, 'toggle'])->whereNumber('id')->name('jobs.toggle');
+        Route::delete('/offres/{id}', [JobOfferController::class, 'destroy'])->whereNumber('id')->name('jobs.destroy');
+
+        Route::get('/administrateurs', [AdminUserController::class, 'index'])->name('admins.index');
+        Route::get('/administrateurs/nouveau', [AdminUserController::class, 'create'])->name('admins.create');
+        Route::post('/administrateurs', [AdminUserController::class, 'store'])->name('admins.store');
+        Route::delete('/administrateurs/{id}', [AdminUserController::class, 'destroy'])->whereNumber('id')->name('admins.destroy');
+
+        Route::get('/mot-de-passe', [AdminUserController::class, 'editPassword'])->name('password.edit');
+        Route::put('/mot-de-passe', [AdminUserController::class, 'updatePassword'])->name('password.update');
+    });
+});

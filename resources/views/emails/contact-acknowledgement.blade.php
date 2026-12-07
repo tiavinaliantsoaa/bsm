@@ -25,7 +25,8 @@
         <hr style="border:none; border-top:1px solid #E4E7EC; margin:24px 0;">
         <p style="color:#6A7280; font-size:13px; margin:0;">
             BSM-Services — {{ $company['address']['street'] }}, {{ $company['address']['zip'] }} {{ $company['address']['city'] }}<br>
-            <a href="mailto:{{ $company['email'] }}" style="color:#0E1E36;">{{ $company['email'] }}</a>
+            @php $inbox = ($data['motif'] ?? '') === 'candidature' ? config('mail.recruitment.address') : $company['email']; @endphp
+            <a href="mailto:{{ $inbox }}" style="color:#0E1E36;">{{ $inbox }}</a>
             · {{ $company['phone_fr'] }}
         </p>
     </div>

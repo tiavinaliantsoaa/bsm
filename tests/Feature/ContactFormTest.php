@@ -91,13 +91,15 @@ class ContactFormTest extends TestCase
             $this->assertCount(1, $attachments);
 
             return $mail->hasFrom('website@bsm-services.com')
-                && $mail->hasTo('contact@bsm-services.com')
+                && $mail->hasTo('recrutement@bsm-services.com')
+                && ! $mail->hasTo('contact@bsm-services.com')
+                && $mail->data['poste'] === 'Chargé(e) d’affaires commercial'
                 && $mail->data['motif'] === 'candidature';
         });
         Mail::assertSent(ContactAcknowledgement::class, function (ContactAcknowledgement $mail) {
             return $mail->hasFrom('website@bsm-services.com')
                 && $mail->hasTo('hery.rabe@example.com')
-                && $mail->hasReplyTo('contact@bsm-services.com')
+                && $mail->hasReplyTo('recrutement@bsm-services.com')
                 && $mail->envelope()->subject === 'Nous avons bien reçu votre candidature – BSM-Services';
         });
     }

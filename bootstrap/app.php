@@ -11,6 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        $middleware->redirectUsersTo(fn () => route('admin.jobs.index'));
+
         // Read from the process environment, not config(): this callback also
         // runs while resolving the console kernel (package:discover), before
         // the config repository exists. After config:cache, set TRUSTED_PROXIES

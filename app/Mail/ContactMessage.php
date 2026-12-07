@@ -32,7 +32,6 @@ class ContactMessage extends Mailable
                 (string) config('mail.from.address'),
                 (string) config('mail.from.name'),
             ),
-            to: [(string) config('mail.contact.address')],
             subject: $isCandidature
                 ? 'Nouvelle candidature – BSM-Services'
                 : 'Nouveau message – BSM-Services',

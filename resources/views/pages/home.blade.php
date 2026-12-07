@@ -123,7 +123,7 @@
                     <img src="{{ $director['photo'] }}"
                          alt="{{ $director['name'] }}, {{ $director['role'] }}"
                          width="720" height="900" loading="lazy" decoding="async"
-                         class="h-full w-full object-cover">
+                         class="h-full w-full object-cover" style="object-position: 68% center">
                 </div>
                 <figcaption class="mt-6">
                     <p class="font-display text-white">{{ $director['name'] }}</p>

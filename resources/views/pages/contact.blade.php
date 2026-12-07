@@ -1,17 +1,4 @@
 @php
-    use App\Data\SiteData;
-
-    $isCandidature = request('motif') === 'candidature';
-    $posteSlug = (string) request('poste', '');
-    $posteTitle = null;
-    if ($isCandidature && $posteSlug !== '') {
-        foreach (SiteData::recruitment()['jobs'] as $job) {
-            if (($job['slug'] ?? '') === $posteSlug) {
-                $posteTitle = $job['title'];
-                break;
-            }
-        }
-    }
     $candidaturePrefill = $posteTitle
         ? 'Candidature — '.$posteTitle.' — je souhaite rejoindre BSM-Services à Antananarivo.'
         : 'Candidature — je souhaite rejoindre BSM-Services à Antananarivo.';

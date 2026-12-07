@@ -81,7 +81,7 @@
                     <img src="{{ $director['photo'] }}"
                          alt="Portrait de {{ $director['name'] }}"
                          width="720" height="900" loading="lazy" decoding="async"
-                         class="h-full w-full object-cover">
+                         class="h-full w-full object-cover" style="object-position: 68% center">
                 </div>
                 <figcaption class="mt-6">
                     <p class="font-display text-ink-900">{{ $director['name'] }}</p>
